@@ -1,5 +1,8 @@
 # CivilGenius
 
+> **Live Demo:** [Open CivilGenius](https://civilgeniuss.amir-wf3.workers.dev/)
+
+
 > **CivilGenius is an engineering-focused portfolio prototype** — a single-page, RTL Persian web application for conceptual structural design of 8 concrete elements, with deterministic calculation traces, bar-bending schedules, quantity take-off and multi-format document delivery.
 
 **It is NOT:**
