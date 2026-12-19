@@ -29,6 +29,10 @@ jobs:
         run: npm ci
       - name: Build application
         run: npm run build
+      - name: Server-rendered UI smoke test
+        run: npm run smoke
+      - name: Module interaction smoke test
+        run: npm run test:e2e
       - name: Prepare Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
