@@ -6,6 +6,8 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 
 // CivilGenius v20 — single-file deployable build (Streamlify/GitHub-Pages friendly).
 export default defineConfig({
+  // Use the repository subpath only in GitHub Actions (GitHub Pages); keep root hosting unchanged.
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/CivilGenius/' : '/',
   plugins: [react(), tailwindcss(), viteSingleFile()],
   server: {
     host: '0.0.0.0',
