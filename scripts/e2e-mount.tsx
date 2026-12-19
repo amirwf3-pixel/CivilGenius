@@ -11,7 +11,7 @@ import type { StoreValue } from '../src/lib/store';
 const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', { url: 'http://localhost/#/slab', pretendToBeVisual: true });
 (globalThis as Record<string, unknown>).window = dom.window;
 (globalThis as Record<string, unknown>).document = dom.window.document;
-(globalThis as Record<string, unknown>).navigator = dom.window.navigator;
+Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator, configurable: true });
 (globalThis as Record<string, unknown>).HTMLElement = dom.window.HTMLElement;
 (globalThis as Record<string, unknown>).localStorage = dom.window.localStorage;
 
