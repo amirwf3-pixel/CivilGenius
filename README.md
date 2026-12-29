@@ -1,5 +1,7 @@
 # CivilGenius
 
+[![CI](https://github.com/amirwf3-pixel/CivilGenius/actions/workflows/portfolio-quality.yml/badge.svg)](https://github.com/amirwf3-pixel/CivilGenius/actions/workflows/portfolio-quality.yml)
+
 > **Live Demo:** [Open CivilGenius](https://civilgeniuss.amir-wf3.workers.dev/)
 
 
