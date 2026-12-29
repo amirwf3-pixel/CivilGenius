@@ -2,6 +2,8 @@
 /* round-32 DXF audit: emit v24 sheet-layout DXFs for ALL 7 modules so the
  * ezdxf side can verify integrity + extents (auto-fit/centering). */
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { buildSampleProject } from '../src/lib/store';
 import { calculateFoundation, calculateBeam, calculateColumn } from '../src/lib/engine';
 import { calculateJoint, calculateSlab, calculateStair, calculateWall } from '../src/lib/modules';
@@ -16,7 +18,7 @@ import { priceBOQ } from '../src/lib/engine';
   scrollTo: () => undefined,
 };
 
-const OUT = '/home/user/deliverables/preview';
+const OUT = process.env.CIVILGENIUS_DXF_OUT ?? join(tmpdir(), 'civilgenius-dxf-audit');
 mkdirSync(OUT, { recursive: true });
 
 const sample = buildSampleProject();
