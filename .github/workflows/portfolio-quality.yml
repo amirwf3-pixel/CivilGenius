@@ -1,0 +1,58 @@
+name: Portfolio quality gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: civilgenius-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, render, DXF audit, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Server-render smoke test
+        run: npm run smoke
+
+      - name: Browser-mount interaction checks
+        run: npm run test:e2e
+
+      - name: Generate and audit DXF deliverables
+        run: npm run test:dxf
+        env:
+          CIVILGENIUS_DXF_OUT: ${{ runner.temp }}/civilgenius-dxf-audit
+
+      - name: Upload generated DXF audit files
+        uses: actions/upload-artifact@v4
+        with:
+          name: civilgenius-dxf-audit
+          path: ${{ runner.temp }}/civilgenius-dxf-audit/*.dxf
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Production build
+        run: npm run build
